@@ -97,7 +97,8 @@ class InfrastructureSmokeTest {
     assertTrue(fly.migrate().migrationsExecuted >= 6);
     assertEquals(0, fly.migrate().migrationsExecuted);
     db.update(
-        "INSERT INTO media_files(id,user_id,filename,status,file_path) VALUES(7,1,'test.mp4','COMPLETED','fixture')");
+        "INSERT INTO media_files(id,user_id,filename,status,file_path)"
+            + " VALUES(7,1,'test.mp4','COMPLETED','fixture')");
     var mq = mock(RocketMQTemplate.class);
     var runs = new AnalysisRuns(db, new ObjectMapper(), mq, "analysis");
     var msg = new AnalysisTaskMsg(7L, AnalysisTaskMsg.START_ANALYSIS, "hash", "中文摘要");
@@ -163,6 +164,7 @@ class InfrastructureSmokeTest {
     assertFalse(runs.active("test"));
     assertFalse(failures.recordAndFinish(msg, 1, fault, false, () -> fail("duplicate")));
     new AnalysisLifecycleScenarios().exercise(ds);
+    KnowledgeScenarios.exercise(db);
     db.execute(
         "ALTER TABLE media_files DROP INDEX idx_media_content_hash,DROP COLUMN content_hash");
     db.execute("ALTER TABLE failed_analysis_tasks DROP COLUMN mode");

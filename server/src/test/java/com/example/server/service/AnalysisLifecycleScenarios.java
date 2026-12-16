@@ -133,7 +133,8 @@ final class AnalysisLifecycleScenarios {
                 json,
                 tx(
                     new com.example.server.repository.AgentCheckpointRepository(
-                        redis, json, s.getMapper(AgentCheckpointMapper.class)))));
+                        redis, json, s.getMapper(AgentCheckpointMapper.class))),
+                new KnowledgeService(db)));
     var runs = tx(new AnalysisRuns(db, json, mq, "test"));
     var failures =
         tx(
@@ -336,7 +337,8 @@ final class AnalysisLifecycleScenarios {
     assertEquals(1, paused.size());
     assertThrows(NoSuchElementException.class, () -> first.get(2L, id));
     db.update(
-        "UPDATE link_imports SET owner_token='lost',attempts=1,available=NOW(3)-INTERVAL 1 SECOND WHERE id=?",
+        "UPDATE link_imports SET owner_token='lost',attempts=1,available=NOW(3)-INTERVAL 1 SECOND"
+            + " WHERE id=?",
         id);
     var restarted = new LinkImports(db, tx, ingest, media, store, Runnable::run);
     var file = java.nio.file.Files.createTempFile("import-case-", ".mp4");

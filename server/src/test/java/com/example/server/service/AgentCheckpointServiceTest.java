@@ -26,7 +26,8 @@ class AgentCheckpointServiceTest {
     StringRedisTemplate redis = mock(StringRedisTemplate.class);
     AgentCheckpointRepository repository = mock(AgentCheckpointRepository.class);
     AgentCheckpointService service =
-        new AgentCheckpointService(redis, new ObjectMapper(), repository);
+        new AgentCheckpointService(
+            redis, new ObjectMapper(), repository, mock(KnowledgeService.class));
     AgentState.AgentPlan plan = new AgentState.AgentPlan("重新审查", List.of("核验第一条结论"));
 
     service.stageRevision(7L, "审查视频", AnalysisMode.REVIEW, plan);

@@ -38,14 +38,17 @@ public class AgentCheckpointService {
   private final StringRedisTemplate redisTemplate;
   private final ObjectMapper objectMapper;
   private final AgentCheckpointRepository checkpointRepository;
+  private final KnowledgeService knowledge;
 
   public AgentCheckpointService(
       StringRedisTemplate redisTemplate,
       ObjectMapper objectMapper,
-      AgentCheckpointRepository checkpointRepository) {
+      AgentCheckpointRepository checkpointRepository,
+      KnowledgeService knowledge) {
     this.redisTemplate = redisTemplate;
     this.objectMapper = objectMapper;
     this.checkpointRepository = checkpointRepository;
+    this.knowledge = knowledge;
   }
 
   public VideoContext loadContext(Long mediaId) {
@@ -142,6 +145,7 @@ public class AgentCheckpointService {
         "context",
         TaskStage.CONTEXT_COMPLETED,
         reusableContext);
+    knowledge.replace(mediaId, reusableContext);
     if (previous != null) {
       // An older upload ticket may already have been collected while this frame was current.
       var retired = new java.util.HashSet<String>();

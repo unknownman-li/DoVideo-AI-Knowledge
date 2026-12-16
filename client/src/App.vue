@@ -11,6 +11,14 @@
           <span class="beta-badge">PRO</span>
         </div>
 
+        <nav v-if="currentUser" class="kb-nav" aria-label="应用导航">
+          <button type="button" :aria-pressed="!knowledgeOpen" @click="knowledgeOpen = false">
+            工作台
+          </button>
+          <button type="button" :aria-pressed="knowledgeOpen" @click="knowledgeOpen = true">
+            知识库
+          </button>
+        </nav>
         <div class="nav-controls">
           <button v-if="!currentUser" class="auth-btn" @click="openAuthModal">
             <span class="btn-icon">
@@ -62,7 +70,14 @@
       </div>
     </header>
 
-    <main class="main-container">
+    <KnowledgeLibrary
+      v-if="currentUser && (knowledgeOpen || keepLibrary)"
+      v-show="knowledgeOpen"
+      :key="currentUser.id"
+      :active="knowledgeOpen"
+      :demo="DEMO_MODE"
+    />
+    <main v-show="!knowledgeOpen || !currentUser" class="main-container">
       <section class="hero-section">
         <h1 class="slogan-main">DECODE YOUR VIDEO</h1>
         <p class="slogan-sub">影视重构 · 算力赋能</p>
@@ -486,6 +501,7 @@
 </template>
 
 <script setup>
+import KnowledgeLibrary from './components/KnowledgeLibrary.vue'
 import { useAudioDownload } from './useAudioDownload.js'
 import { formatBytes } from './chunkUpload.js'
 import UploadPanel from './components/UploadPanel.vue'
@@ -525,6 +541,11 @@ const visibleList = computed(() => {
   return list.value.filter((item) => item.filename?.toLocaleLowerCase().includes(query))
 })
 const currentUser = ref(null)
+const knowledgeOpen = ref(DEMO_MODE && !new URLSearchParams(location.search).has('workspace'))
+const keepLibrary = DEMO_MODE
+watch(currentUser, (user) => {
+  if (!user) knowledgeOpen.value = false
+})
 const showAuthModal = ref(false)
 const authMode = ref('login')
 const authLoading = ref(false)
@@ -1099,8 +1120,10 @@ onMounted(() => {
   if (DEMO_MODE) {
     currentUser.value = { id: 1, nickname: 'Agent Demo' }
     list.value = [DEMO_ITEM]
-    openAgent(DEMO_ITEM)
-    showDemoResult()
+    if (!knowledgeOpen.value) {
+      openAgent(DEMO_ITEM)
+      showDemoResult()
+    }
     return
   }
   const savedUser = localStorage.getItem('user')
@@ -2514,6 +2537,111 @@ body,
 @keyframes blink {
   50% {
     opacity: 0.5;
+  }
+}
+</style>
+
+<style>
+body:has(.kb),
+#app:has(.kb) {
+  overflow-x: clip;
+}
+.navbar .nav-content {
+  display: flex;
+  max-width: 1248px;
+  padding: 0 40px;
+  gap: 36px;
+  align-items: center;
+}
+.navbar .brand {
+  white-space: nowrap;
+}
+.navbar .nav-controls {
+  margin-left: auto;
+}
+.kb-nav {
+  display: flex;
+  align-self: stretch;
+  gap: 24px;
+}
+.kb-nav button {
+  position: relative;
+  border: 0;
+  background: transparent;
+  font:
+    550 1rem system-ui,
+    'Microsoft YaHei',
+    sans-serif;
+  color: #a6adba;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.kb-nav button:hover {
+  color: white;
+}
+.kb-nav button[aria-pressed='true'] {
+  color: #c5f946;
+}
+.kb-nav button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  bottom: -1.2rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #c5f946;
+}
+.navbar .nav-controls .project-link {
+  font:
+    500 0.92rem system-ui,
+    sans-serif;
+  color: #bec6d1;
+}
+@media (max-width: 1040px) {
+  .navbar .nav-content {
+    padding: 0 24px;
+    gap: 26px;
+  }
+}
+@media (max-width: 760px) {
+  .navbar .nav-content {
+    padding: 0 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .navbar .nav-content .status-pill,
+  .navbar .nav-content .user-name {
+    display: none;
+  }
+  .navbar .kb-nav {
+    margin-left: auto;
+    gap: 18px;
+  }
+  .navbar .kb-nav button {
+    font-size: 0.94rem;
+  }
+  .navbar .kb-nav button[aria-pressed='true']::after {
+    bottom: -0.92rem;
+  }
+  .navbar .nav-controls {
+    margin-left: 0;
+  }
+  .navbar .nav-controls:has(.project-link) {
+    display: none;
+  }
+  .navbar .brand-do,
+  .navbar .brand-video {
+    font-size: 1.44rem;
+  }
+  .navbar .beta-badge {
+    font-size: 0.62rem;
+    box-shadow: none;
+    margin-left: 4px;
+  }
+}
+@media (max-width: 370px) {
+  .navbar .beta-badge {
+    display: none;
   }
 }
 </style>

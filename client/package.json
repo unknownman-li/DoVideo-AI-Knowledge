@@ -12,7 +12,8 @@
     "test": "node --test \"src/**/*.test.js\"",
     "preview": "vite preview",
     "format": "prettier --write \"src/**/*.{js,vue,css}\" \"*.{js,json,html}\" \"../extension/**/*.{js,css,html,json}\" ../.prettierrc.json",
-    "format:check": "prettier --check \"src/**/*.{js,vue,css}\" \"*.{js,json,html}\" \"../extension/**/*.{js,css,html,json}\" ../.prettierrc.json"
+    "format:check": "prettier --check \"src/**/*.{js,vue,css}\" \"*.{js,json,html}\" \"../extension/**/*.{js,css,html,json}\" ../.prettierrc.json",
+    "build:demo": "node build-demo.js && node verify-demo.js"
   },
   "dependencies": {
     "marked": "^17.0.1",

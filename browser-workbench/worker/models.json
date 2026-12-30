@@ -1,0 +1,149 @@
+{
+  "config.json": {
+    "size": 2248,
+    "hashes": [
+      "2b2e4e519084e0ea028b19b153f95202735a971870d6844aa26e559edd292e94"
+    ]
+  },
+  "generation_config.json": {
+    "size": 3716,
+    "hashes": [
+      "68ac791fcb4999461a313472125042934656240ba1cba7d1c2627fcbb19ac24c"
+    ]
+  },
+  "preprocessor_config.json": {
+    "size": 339,
+    "hashes": [
+      "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d"
+    ]
+  },
+  "tokenizer_config.json": {
+    "size": 282683,
+    "hashes": [
+      "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
+    ]
+  },
+  "tokenizer.json": {
+    "size": 2480466,
+    "hashes": [
+      "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+    ]
+  },
+  "onnx/decoder_model_merged_quantized.onnx": {
+    "size": 30727765,
+    "hashes": [
+      "9851f40b3cb30f1f714c4d63b321337f5a13be334eed7d436065f53af71cff63",
+      "74136c42d043e15827dd9bd8a0853a6b20b562c8661ec56b7a8509dadfe3f989",
+      "3cad5c761d94637b57b9667acd9fdcb0b1d6554e7c4531ef3bb4b3775ef1488e",
+      "e2fd67c219747dd001f6fc76ff17cc4b57921f4564ae6dd28fe541d55320b628",
+      "648bc2a101c60f1758017943e83adb7fc395b0b79780f15ac67fa928aacf1a2b",
+      "c8fab5beb898785a2cc265bb33bf718821e8fa570d44bbdd82fc879dc368f10d"
+    ]
+  },
+  "onnx/encoder_model_quantized.onnx": {
+    "size": 10124910,
+    "hashes": [
+      "49993c76c8963dfd2e888432dda122dc78d3ff07ba119d10946e4fa35414fa1b",
+      "e738ed261866df21417529905f4b0df77a5ccf6bfd4fe58a8d525642817159ce"
+    ]
+  },
+  "tesseract.min.js": {
+    "size": 66695,
+    "hashes": [
+      "a8e29918d098b2b06e1012bdaeffb4aec0445c5d5654709023e0bd1f442a80e8"
+    ]
+  },
+  "worker.min.js": {
+    "size": 123724,
+    "hashes": [
+      "aca1229639fc9907d86f96e825955a2b7c5716d17f3bc3acd71f9c7ab66181fc"
+    ]
+  },
+  "tesseract-core-simd-lstm.wasm.js": {
+    "size": 3938657,
+    "hashes": [
+      "ce20eda9533cbed1e6c2b4276fbae1e0adc61b6754b5513084be601787b457cf"
+    ]
+  },
+  "ort-wasm-simd.wasm": {
+    "size": 10014674,
+    "hashes": [
+      "250d365cad3f79403e929b990f42d37e3df438b6e0ff67cdb33fc46ff9b3cfef",
+      "3761e5c9352dbd0f08b42467b8da0dd8fdcb8287d1a94325e60975f58d360fe1"
+    ]
+  },
+  "transformers.min.js": {
+    "size": 897938,
+    "hashes": [
+      "bcf7cf304e51f470ed59409622b9d6ffbad80dfcf5baf6a40c919e4b9c4ff812"
+    ]
+  },
+  "chi_sim.traineddata": {
+    "size": 2469156,
+    "hashes": [
+      "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730"
+    ]
+  },
+  "eng.traineddata": {
+    "size": 4113088,
+    "hashes": [
+      "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+    ]
+  },
+  "base/config.json": {
+    "size": 2248,
+    "hashes": [
+      "d1d347fdb422e6347c2f843a90d375aa67ea3f4b3e20d2c3075f9a9f6243685b"
+    ]
+  },
+  "base/generation_config.json": {
+    "size": 3776,
+    "hashes": [
+      "3bba359e33fdd6dc1c10f71846a477d339b0242f462f70ea1dd73274caa38d05"
+    ]
+  },
+  "base/preprocessor_config.json": {
+    "size": 339,
+    "hashes": [
+      "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d"
+    ]
+  },
+  "base/tokenizer_config.json": {
+    "size": 282683,
+    "hashes": [
+      "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
+    ]
+  },
+  "base/tokenizer.json": {
+    "size": 2480466,
+    "hashes": [
+      "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+    ]
+  },
+  "base/onnx/decoder_model_merged_quantized.onnx": {
+    "size": 53707539,
+    "hashes": [
+      "ac07f5add3a47aa7796e6b30115c2ee0669d0c65a1330a7ef94bcb42a21f079f",
+      "909b6dd090f311f73cc14530001ec9d0156195a74d1f5459f289e87d5ac67603",
+      "a028d7e52300d9c210774dc201ef7263ae5e4355703da41fbfebd26108f1e7ec",
+      "7dfd445cb6cb8ac7cfc43d79d1dde411a83b5eae4930c6e802de5109683291e6",
+      "495cbdfbddf0304a87cf804d1e4b9d5138ca4cb3988ccbceff1401f19ababeca",
+      "2df0c924b737cdf30b889b15b2293e5e6519699ec68be5fe0b9023987c99d9ac",
+      "1015a3eb0d1869cbb81673a25263c14295ad192fdb306f229eee34751a939d14",
+      "52c7cfd68884bd5ed6ed4c369d8e6c64b8622a014db6bf14ec23295b4a7ffb4e",
+      "4e262eaacc755310aebb3457e6bacb760ba899d00d56d1195d0d84d44e489e04",
+      "ffe465db68320d88176016bad0819c815f0967b523a289b7425fbd18ba012af2",
+      "c44f4d7d9dcf01acf6ef9d52c5b0eb484ba6be0766fae6cd85e2a996a80daa48"
+    ]
+  },
+  "base/onnx/encoder_model_quantized.onnx": {
+    "size": 23200850,
+    "hashes": [
+      "268c2ce8d4c19c3c275c4010039206a6d4dadd41a4ac43f1f6f3bbb30d676e5d",
+      "0d40e2c53b88a6c7ff81223ce4b176a3140cd5b87bb913b68e310a27cd979f11",
+      "d5d94e7ef6f0a4a2c246f312682c7c94c4c6969348058dde8758c5de7a8a1937",
+      "0545d01595d3aca14265f20fb9567c8067440b04d5d789578ebe32d27adbbd77",
+      "24241c2fc73fe945b32f1aeb83f7ebadc8c33195e3e983c3b8d401a587f0bf0b"
+    ]
+  }
+}

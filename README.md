@@ -4,6 +4,19 @@
 
 [下载离线演示](https://github.com/unknownman-li/DoVideo-AI-Knowledge/releases/latest/download/DoVideo-Demo.html) · [查看检索实现](server/src/main/java/com/example/server/service/KnowledgeService.java) · [接口、设计与验证](docs/knowledge.md) · [版本与源码](https://github.com/unknownman-li/DoVideo-AI-Knowledge/releases)
 
+## 从无字幕视频开始
+
+[浏览器工作台](browser-workbench/README.md) 支持在本机用 Whisper 转写中英文语音，用 Tesseract 提取画面文字。保存后可按来源筛选、跨视频搜索，或点击时间戳回看对应的投影片。可选的 DeepSeek 接口支持字幕总结和跨视频问答。
+
+工作台独立运行，使用 Node.js 22.12+。首次运行需要下载模型。原有 Java 服务、Vue 客户端和单文件离线演示的运行方式保持不变。
+
+```sh
+cd browser-workbench
+npm ci
+npm run models
+npm run dev
+```
+
 ## 先试一次搜索
 
 下载 `DoVideo-Demo.html`，用桌面浏览器打开，无需账号或模型密钥。默认检索词为 **栈**，5 门示例课中有 **4 个视频、10 条片段** 命中。以下是按页面顺序返回的前四条。
